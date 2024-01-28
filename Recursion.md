@@ -10,19 +10,27 @@ def preorder(root):
     preorder(root.left)
     preorder(root.right)
 
-def inorder(root):
-    inorder(root.left)
-    print(root.val)
-    inorder(root.right)
-
-def postorder(root):
-    postorder(root.left)
-    print(root.val)
-    postorder(root.right)
 ```
-Isn't it simple? Even if you are newbie on the recursion, you will be able to catch on quick. Why?
-That's because you don't need to do **conquer** here. Just dividing is enough.
+Isn't it simple? Let's solve one more problem. "Maximum Depth of Binary Tree"
+Some of you solve this problem with this code.
+```python
+class Solution:
+    def __init__(self):
+        self.maxi = 0
 
+    def sol(self, root, depth):
+        if root:
+            self.maxi = max(self.maxi, depth)
+            self.sol(root.left, depth+1)
+            self.sol(root.right, depth+1)
+
+    def max_depth(self, root):
+        self.sol(root, 1)
+        return self.maxi
+```
+Iterating over the tree and save maximum depth onto the global variable.
+BTW, can you solve without using global variable? If I ask you to solve with this it might becomes tricky to you.
+That is because you are not familiar with handling return value. Let's see the detail. 
 
 ## Conquer
 <img width="536" alt="image" src="https://github.com/yoongon/dsa/assets/38376255/ae0f726a-062c-4061-915e-e317fb37615e">
