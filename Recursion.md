@@ -33,4 +33,5 @@ BTW, can you solve without using global variable? If I ask you to solve with thi
 That is because you are not familiar with handling return value. Let's see the detail. 
 
 ## Conquer
+Divide is simple. To master the recursion, you need to master conquer.
 <img width="536" alt="image" src="https://github.com/yoongon/dsa/assets/38376255/ae0f726a-062c-4061-915e-e317fb37615e">
