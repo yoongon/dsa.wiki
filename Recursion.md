@@ -20,7 +20,8 @@ def postorder(root):
     print(root.val)
     postorder(root.right)
 ```
-Isn't it simple? Even if you are newbie on the recursion, you can catch on quick.
+Isn't it simple? Even if you are newbie on the recursion, you will be able to catch on quick. Why?
+That's because you don't need to do **conquer** here. Just dividing is enough.
 
 
 ## Conquer
