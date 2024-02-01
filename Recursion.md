@@ -1,18 +1,46 @@
 # Why is recursion hard?
-Recursion is hard because you are not familiar with handling return value. You may have heard of "Divide and Conquer". People may already know how to **divide** it but they are not familiar with **conquer**. To master the conquer you should master handling the return value.
+Recursion is hard because you are not familiar with handling return value. You may have heard of "Divide and Conquer". People may already know how to **divide** it but they do not how to **conquer**. To master recursion, you need to master **conquer** as well.
 
 ## Divide
-Let's solve one simple problem, "Binary Search Tree Traversal"
+Let's solve one simple problem, "Pre Order Traversal"
 ```python
+'''
+   tree   1
+         / \
+        2   3
+
+   print   : 1, 2, 3
+'''
 def preorder(root):
     print(root.val)
     preorder(root.left)
     preorder(root.right)
 
 ```
-It's called pre order traversal. Isn't it simple? 
+Isn't it simple? Print current node's value and move onto the next and right.
+
 Let's solve one more problem. "Maximum Depth of Binary Tree"
 ```python
+'''
+   tree1  1
+         / \
+        2   3
+         \
+          4
+
+   height is 3 !!!
+
+   tree2  1
+         / \
+        2   3
+         \   \
+          4   5
+               \
+                6
+   
+
+   height is 4 !!!
+'''
 class Solution:
     def __init__(self):
         self.maxi = 0
@@ -27,13 +55,23 @@ class Solution:
         self.sol(root, 1)
         return self.maxi
 ```
-Iterating over the tree and save maximum depth onto the global variable.
-BTW, can you solve without using global variable? If I ask you to solve with this it might becomes tricky to you.
-That is because you are not familiar with handling return value. Let's see the detail. 
+Most of people solve the problem like the above. Save current height onto the global variable.
+However, can you solve without global variable?
 
 ## Conquer
 Divide is simple. To master the recursion, you need to master conquer.
-<img width="536" alt="image" src="https://github.com/yoongon/dsa/assets/38376255/ae0f726a-062c-4061-915e-e317fb37615e">
+Recursion is like a dominoes game. To success on dominoes game,
+First, you should touch the first dominoes.
+
+<img width="504" alt="image" src="https://github.com/yoongon/dsa/assets/38376255/e2a9bbe0-c467-4b97-8245-361fc6df1750">
+
+Second, the relation between domino tiles should be closed enough to be collapsed
+
+<img width="478" alt="image" src="https://github.com/yoongon/dsa/assets/38376255/56782b26-df51-4453-8426-a87f70a93fce">
+
+Success !!!
+
+<img width="549" alt="image" src="https://github.com/yoongon/dsa/assets/38376255/03a5a2be-54b9-4f8b-b192-37906f0c2201">
 
 
 # Problems
