@@ -1,8 +1,8 @@
-# Why is recursion hard?
+# 1. Why is recursion hard?
 Recursion is hard because you are not familiar with handling return value. You may have heard of "Divide and Conquer". People may already know how to **divide** it but they do not how to **conquer**. To master recursion, you need to master **conquer** as well.
 
-# Divide and Conqure
-## Divide
+# 2. Divide & Conquer
+## 2-1. Divide
 Let's solve one simple problem, "Pre Order Traversal"
 ```python
 '''
@@ -59,7 +59,7 @@ class Solution:
 Most of people solve the problem like the above. Save current height onto the global variable.
 However, can you solve without global variable?
 
-## Conquer
+## 2-2. Conquer
 Divide is simple. To master the recursion, you need to master conquer.
 Conquer is like a dominoes game. To success on dominoes game,
 First, you should touch the first dominoes.
@@ -79,11 +79,66 @@ Success !!!
 Conquer on Recursion is same.
 First, focus on base cases.
 Second, make a relation.
-That's all! If you keep this two in mind, then you can solve all recursion problems. Let's solve with the real problem.
+That's all! If you keep this two in mind, then you can solve all recursion problems.
+Let's solve with the real problem.
 
-# Problems
-## Validate Binary Search Tree
+# 3. Problems
+## 3-1. Maximum Depth of Binary Tree
 ### Base Cases
+Let's find out the base cases. Base case is the case you don't need 
+```python
+if root is None:
+   return 0
+```
+### Relation
+Forget about the relation and focus on handling return values.
+```python
+l = self.max_depth(root.left)
+r = self.max_depth(root.right)
+return 1 + max(l, r)
+```
+
+### Hypothesis
+Based on the above code, make an initial code, hypothesis.
+```python
+if root is None:
+   return 0
+l = self.max_depth(root.left)
+r = self.max_depth(root.right)
+return 1 + max(l, r)
+```
+### Test
+Test your hypothesis by sketching it.
+```python
+"""
+   tree1  1
+         / \
+        2   3
+         \
+          4
+
+       r(1) R2
+     /     \
+   r(2)R2   r(3) R1
+     \
+     r(4)R1
+    /  \
+   R0  Ro
+"""
+```
+### Finalize code
+```python
+class Solution:
+    def max_depth(self, root) -> int:
+        if root is None:
+            return 0
+        l = self.max_depth(root.left)
+        r = self.max_depth(root.right)
+        return 1 + max(l, r)
+```
+
+## 3.2 Validate Binary Search Tree
+### Base Case
 Let's find out the base cases. Base case is the case you don't need 
 ```python
 if not root:
@@ -117,6 +172,7 @@ return False
 ### Test
 Test your hypothesis by sketching it.
 ```python
+"""
         2
      /    \
     1     4
@@ -128,11 +184,10 @@ Test your hypothesis by sketching it.
     r(1, ll=-inf, rr=2)          r(4, ll=-inf, rr=2)     
       /                  \
 r(None, ll=-inf, rr=1) RT ....  
-             
+"""
 ```
 
 ### Finalize code
-After testing with some test case, you will be able to find bug or improve code
 ```python
 class Solution:
     def check(self, root, left_limit, right_limit):
