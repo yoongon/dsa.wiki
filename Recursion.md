@@ -1,6 +1,7 @@
 # Why is recursion hard?
 Recursion is hard because you are not familiar with handling return value. You may have heard of "Divide and Conquer". People may already know how to **divide** it but they do not how to **conquer**. To master recursion, you need to master **conquer** as well.
 
+# Divide and Conqure
 ## Divide
 Let's solve one simple problem, "Pre Order Traversal"
 ```python
@@ -60,7 +61,7 @@ However, can you solve without global variable?
 
 ## Conquer
 Divide is simple. To master the recursion, you need to master conquer.
-Recursion is like a dominoes game. To success on dominoes game,
+Conquer is like a dominoes game. To success on dominoes game,
 First, you should touch the first dominoes.
 
 <img width="504" alt="image" src="https://github.com/yoongon/dsa/assets/38376255/e2a9bbe0-c467-4b97-8245-361fc6df1750">
@@ -74,10 +75,16 @@ Success !!!
 <img width="549" alt="image" src="https://github.com/yoongon/dsa/assets/38376255/03a5a2be-54b9-4f8b-b192-37906f0c2201">
 
 
+
+Conquer on Recursion is same.
+First, focus on base cases.
+Second, make a relation.
+That's all! If you keep this two in mind, then you can solve all recursion problems. Let's solve with the real problem.
+
 # Problems
 ## Validate Binary Search Tree
 ### Base Cases
-First dominoes. Let's find out the case where recursion is not required.
+Let's find out the base cases. Base case is the case you don't need 
 ```python
 if not root:
    return True
@@ -94,7 +101,7 @@ if l and r:
 return False
 ```
 ### Hypothesis
-Combine base case code and relation code.
+Based on the above code, make an initial code, hypothesis.
 ```python
 if not root:
     return True
@@ -108,7 +115,7 @@ return False
 ```
 
 ### Test
-Please draw recursion diagram like this one. By testing it, you will see how the recursion work.
+Test your hypothesis by sketching it.
 ```python
         2
      /    \
